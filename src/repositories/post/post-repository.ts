@@ -1,5 +1,7 @@
 import { PostModel } from '@/src/models/post/post-model';
-
 export interface PostRepository {
+  findAllPublic(): Promise<PostModel[]>;
   findAll(): Promise<PostModel[]>;
+  findBySlugPublic(slug: string): Promise<PostModel>;
+  findById(id: string): Promise<PostModel>;
 }

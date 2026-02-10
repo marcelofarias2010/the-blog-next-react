@@ -1,24 +1,15 @@
-import { Container } from '@/src/components/Container';
-import { Header } from '@/src/components/Header';
 import { PostFeatured } from '@/src/components/PostFeatured';
 import { PostsList } from '@/src/components/PostList';
 import { SpinLoader } from '@/src/components/SpinLoader';
 import { Suspense } from 'react';
 
+export const dynamic = 'force-static';
+
 export default function HomePage() {
   return (
-    <Container>
-      <Header />
-      <Suspense fallback={<SpinLoader />}>
-        <PostFeatured />
-      </Suspense>
-      <Suspense fallback={<SpinLoader />}>
-        <PostsList />
-      </Suspense>
-
-      <footer>
-        <p className='text-6xl font-bold text-center py-8'>Footer</p>
-      </footer>
-    </Container>
+    <Suspense fallback={<SpinLoader className='min-h-20 mb-16' />}>
+      <PostFeatured />
+      <PostsList />
+    </Suspense>
   );
 }
